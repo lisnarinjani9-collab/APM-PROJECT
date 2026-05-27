@@ -8,16 +8,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
+// Import model relasi
+use App\Models\Pengaduan;
+use App\Models\Tanggapan;
+
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
     protected $fillable = [
         'name',
         'email',
@@ -27,29 +25,32 @@ class User extends Authenticatable
         'alamat',
         'role',
         'notelepon',
-        
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
+    protected $casts = [
+        
             'email_verified_at' => 'datetime',
-            'password' => 'hashed',
         ];
+
+    // Relasi ke tabel pengaduan
+    public function pengaduan()
+    {
+        return $this->hasMany('Pengaduan', 'masyarakat_id', 'id');
+    }
+
+    // Relasi ke tabel tanggapan
+    public function tanggapan()
+    {
+        return $this->hasMany('Tanggapan', 'user_id', 'id');
+    }
+    // Nilai balik relasi ke tabel user
+    public function users()
+    {
+        return $this->belongsTo('users', 'users_id', 'id');
     }
 }

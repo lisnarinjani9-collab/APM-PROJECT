@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class KategoriPengaduan extends Model
+{
+    use MasFactory;
+    protected $illable =[
+        'namakategori', 'deskripsi'
+    ];
+    protected $table = 'kategoripengaduan';
+    // Relasi ke tabel pengaduan
+    public function pengaduan()
+        {
+            return $this->hasMany('pengaduan', 'kategori_id', 'id');
+        }
+}
