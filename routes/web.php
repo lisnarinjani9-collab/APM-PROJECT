@@ -1,70 +1,35 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PegawaiController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MasyarakatController;
+use App\Http\Controllers\LaporanMasukController;
+use App\Http\Controllers\KategoriPengaduanController;
+use App\Http\Controllers\GenerateReportController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\LoginAdminController;
+use App\Http\Controllers\UserPengaduankuController;
+use App\Http\Controllers\UserProfileController;
 
-Route::get('/', function () {
-    return view('welcome');
+
+
+Route::get('/', function(){
+    return view('pages.users.index');
 });
-Route::get('dashboard', function () {
-    return view('admin.dashboard');
-});
-Route::get('report-periode', function () {
-    return view('admin.report-periode');
-});
-Route::get('report-rekap', function () {
-    return view('admin.report-rekap');
-});
-Route::get('report', function () {
-    return view('admin.report');
-});
-Route::get('index', function () {
-    return view('admin.index');
-});  
-Route::get('kategori-add', function () {
-    return view('admin.kategori-add');
-});
-Route::get('kategori', function () {
-    return view('admin.kategori');
-});
-Route::get('laporan_masuk_detail', function () {
-    return view('admin.laporan_masuk_detail');
-});
-Route::get('laporan-masuk', function () {
-    return view('admin.laporan-masuk');
-});
-Route::get('login-admin', function () {
-    return view('admin.login-admin');
-});
-Route::get('masyarakat-add', function () {
-    return view('admin.masyarakat-add');
-});
-Route::get('masyarakat', function () {
-    return view('admin.masyarakat');
-});
-Route::get('pegawai-add', function () {
-    return view('admin.pegawai-add');
-});
-Route::get('pegawai-detail', function () {
-    return view('admin.pegawai-detail');
-});
-Route::get('pegawai', function () {
-    return view('admin.pegawai');
-});
-Route::get('profile-edit', function () {
-    return view('admin.profile-edit');
-});
-Route::get('profile', function () {
-    return view('admin.profile');
-});
-Route::get('user-add-pengaduan', function () {
-    return view('admin.user-add-pengaduan');
-});
-Route::get('user-detail-pengaduan', function () {
-    return view('admin.user-detail-pengaduan');
-});
-Route::get('user-pengaduanku', function () {
-    return view('admin.user-pengaduanku');
-});
-Route::get('user-profile', function () {
-    return view('admin.user-profile');
-});
+
+Route::get('/dashboard', [DashboardController::class, 'index']);
+Route::resource('/masyarakat', MasyarakatController::class);
+Route::resource('/pegawai', PegawaiController::class);
+Route::resource('/kategori', KategoriPengaduanController::class);
+Route::get('/laporanmasuk', [LaporanMasukController::class, 'index']);
+Route::get('/laporanmasuk/detail/{id}',[LaporanMasukController::class, 'detail']);
+Route::get('/generatereport', [GenerateReportController::class, 'index']);
+Route::get('/generatereport/periode', [GenerateReportController::class, 'periode']);
+Route::get('/generatereport/rekap', [GenerateReportController::class, 'rekap']);
+Route::get('/profile', [ProfileController::class, 'index']);
+Route::get('/profile/detail', [ProfileController::class, 'detail']);
+Route::get('/loginadmin', [LoginAdminController::class, 'index']);
+
+Route::resource('/pengaduanku', UserPengaduankuController::class);
+Route::get('/profileuser', [UserProfileController::class, 'index']);
