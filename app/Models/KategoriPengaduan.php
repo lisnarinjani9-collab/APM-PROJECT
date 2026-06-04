@@ -2,13 +2,16 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class KategoriPengaduan extends Model
 {
-    use MasFactory;
+    use HasFactory;
     protected $illable =[
-        'namakategori', 'deskripsi'
+        'namakategori',
+        'deskripsi',
+        
     ];
     protected $table = 'kategoripengaduan';
     // Relasi ke tabel pengaduan

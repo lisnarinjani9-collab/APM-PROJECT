@@ -12,9 +12,6 @@ use App\Http\Controllers\LoginAdminController;
 use App\Http\Controllers\UserPengaduankuController;
 use App\Http\Controllers\UserProfileController;
 
-
-
-
 Route::get('/', function(){
     return view('pages.users.index');
 });
@@ -36,4 +33,5 @@ Route::resource('/pengaduanku', UserPengaduankuController::class);
 Route::get('/profileuser', [UserProfileController::class, 'index']);
 
 // Authentication Admin
-Route::post('/authadmin', [LoginAdminController::class, 'authadmin']);
+Route::post('/authadmin',[LoginAdminController::class, 'authadmin']);
+Route::any('/dataTableLaporan',[LaporanMasukController::class, 'getDataLaporan']);

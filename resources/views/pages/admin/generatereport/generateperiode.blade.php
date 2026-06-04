@@ -6,7 +6,8 @@
                 <div class="card">
                     <div class="card-header">
                         <button class="btn btn-secondary btn-md"><li class="fa fa-print"></li> Cetak Laporan</button>
-                        <a href="generate-report.html" class="btn btn-warning btn-md float-sm-right"><li class="fa fa-undo"></li> Kembali</a>
+                        <a href="/generatereport" class="btn btn-warning btn-md float-sm-right">
+                        <li class="fa fa-undo"></li> Kembali</a>
                     </div>
                     <div class="card-body report">
                         <div class="row">

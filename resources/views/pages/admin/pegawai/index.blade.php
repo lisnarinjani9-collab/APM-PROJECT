@@ -1,12 +1,12 @@
 @extends('layouts.layoutadmin')
 @section('content')
-                                   <section class="content">
+                <section class="content">
                 <div class="row">
                     <div class="col-12">
                         <div class="card">
                             <div class="card-header">
                                 <h3 class="card-title">Data Pegawai</h3>
-                                <a href="pegawai-add.html" class="btn float-right btn-outline-secondary btn-md">
+                                <a href="/pegawai/create" class="btn float-right btn-outline-secondary btn-md">
                                     <li class="fa fa-plus"></li> Add Data Pegawai
                                 </a>
                             </div>
@@ -17,49 +17,25 @@
                                     <thead>
                                         <tr>
                                             <th>#</th>
-                                            <th>NIK</th>
-                                            <th>Nama</th>
-                                            <th>Jabatan</th>
+                                            <th>nik</th>
+                                            <th>nama</th>
+                                            <th>jabatan</th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
                                     <tbody>
+                                        @foreach ($dataPegawai  as $pegawai)
                                         <tr>
-                                            <td>1</td>
-                                            <td>3207172222000000</td>
-                                            <td>Lukman</td>
-                                            <td>Admin</td>
+                                            <td>{{ $loop->iteration }}</td>
+                                            <td>{{ $pegawai->nik }}</td>
+                                            <td>{{ $pegawai->name }}</td>
+                                            <td>{{ $pegawai->role }}</td>
                                             <td>
-                                                <a href="pegawai-detail.html" class="btn btn-warning btn-xs"
-                                                    title="Edit Masyarakat">
-                                                    <li class="fa fa-edit"></li>
-                                                </a>
+                                            <a href="/pegawai/{{ $pegawai->id }}/edit" class="btn btn-warning btn-xs" title="Edit Pegawai"><li class="fa fa-edit"></li></a>
+                                            <a href="" class="btn btn-primary btn-xs" title="Detail Pegawai"><li class="fa fa-list"></li></a>
                                             </td>
                                         </tr>
-                                        <tr>
-                                            <td>2</td>
-                                            <td>3207172222000000</td>
-                                            <td>Fery</td>
-                                            <td>Petugas</td>
-                                            <td>
-                                                <a href="pegawai-detail.html" class="btn btn-warning btn-xs"
-                                                    title="Edit Masyarakat">
-                                                    <li class="fa fa-edit"></li>
-                                                </a>
-                                            </td>
-                                        </tr>
-                                        <tr>
-                                            <td>3</td>
-                                            <td>3207172222000000</td>
-                                            <td>Samsu</td>
-                                            <td>Admin</td>
-                                            <td>
-                                                <a href="pegawai-detail.html" class="btn btn-warning btn-xs"
-                                                    title="Edit Masyarakat">
-                                                    <li class="fa fa-edit"></li>
-                                                </a>
-                                            </td>
-                                        </tr>
+                                         @endforeach
                                     </tbody>
                                 </table>
                             </div>

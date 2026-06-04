@@ -1,6 +1,6 @@
 @extends('layouts.layoutadmin')
 @section('content')
-        <div class="content-wrapper">
+        <div class="content">
             <!-- Content Header (Page header) -->
             <div class="container mt-3">
                 <div class="card">
@@ -8,7 +8,7 @@
                         <button class="btn btn-secondary btn-md">
                             <li class="fa fa-print"></li> Cetak Laporan
                         </button>
-                        <a href="generate-report.html" class="btn btn-warning btn-md float-sm-right">
+                        <a href="/generatereport" class="btn btn-warning btn-md float-sm-right">
                             <li class="fa fa-undo"></li> Kembali
                         </a>
                     </div>

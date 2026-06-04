@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\KategoriPengaduan;
 use Illuminate\Http\Request;
+
 
 class KategoriPengaduanController extends Controller
 {
@@ -10,14 +12,17 @@ class KategoriPengaduanController extends Controller
      * Display a listing of the resource.
      */
     public function index()
-    {
-        return view('pages.admin.kategori.index', [
+{
+    $dataKategori = KategoriPengaduan::all();
+
+    return view('pages.admin.kategori.index', [
         'title' => 'APM | Kategori',
-        'header'     => 'Kategori',
+        'header' => 'Kategori',
         'breadcrumb1' => 'Kategori',
-        'breadcrumb2' => 'Index'
-        ]);
-    }
+        'breadcrumb2' => 'Index',
+        'dataKategori' => $dataKategori
+    ]);
+}
 
     /**
      * Show the form for creating a new resource.
@@ -37,7 +42,16 @@ class KategoriPengaduanController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'textNamaKategori' => 'required|unique:kategoripengaduan,namakategori',
+            'textDeskripsi' => 'required',
+        ]);
+        $dataSimpanKategori = [
+            'namakategori' => $request->textNamaKategori,
+            'deskripsi' => $request->textDeskripsi,
+        ];
+        KategoriPengaduan::create($dataSimpanKategori);
+        return redirect('/kategori')->with('succes', 'Data Kategori Pengaduan Berhsil Ditambahkan');
     }
 
     /**
@@ -52,14 +66,17 @@ class KategoriPengaduanController extends Controller
      * Show the form for editing the specified resource.
      */
     public function edit(string $id)
-    {
-        return view('pages.admin.kategori.edit', [
+{
+    $kategori = KategoriPengaduan::findOrFail($id);
+
+    return view('pages.admin.kategori.edit', [
         'title' => 'APM | Kategori',
-        'header'     => 'Kategori',
-        'breakcrumb1' => 'Kategori',
-        'breakcrumb2' => 'Edit'
-        ]);
-    }
+        'header' => 'Kategori',
+        'breadcrumb1' => 'Kategori',
+        'breadcrumb2' => 'Edit',
+        'kategori' => $kategori
+    ]);
+}
 
     /**
      * Update the specified resource in storage.

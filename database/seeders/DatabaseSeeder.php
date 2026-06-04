@@ -5,6 +5,8 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+
 
 class DatabaseSeeder extends Seeder
 {
@@ -13,7 +15,7 @@ class DatabaseSeeder extends Seeder
     /**
      * Seed the application's database.
      */
-    public function run(): void
+    public function run()
     {
         // User::factory(10)->create();
         $dataNewAdmin =[
@@ -23,8 +25,8 @@ class DatabaseSeeder extends Seeder
             'alamat'         => 'Jl. Jlnin aja dulu',
             'notelepon'      => '0831700000',
             'role'           => 'Admin',
-            'email'          => 'Lisnarinjani9@gmail.com',
-            'password'       => 'bcrypt'('123456')
+            'email'          => 'lisnarinjani9@gmail.com',
+            'password' => Hash::make('123456')
         ];
         User::create($dataNewAdmin);
     }
